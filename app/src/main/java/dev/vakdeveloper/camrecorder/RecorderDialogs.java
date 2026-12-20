@@ -45,6 +45,20 @@ final class RecorderDialogs {
         languageRow.addView(language);
         box.addView(languageRow);
         CheckBox updates=check(a,box,UiLanguage.english()?"Check for updates daily":"Проверять обновления раз в сутки","checkUpdates",true);
+        boolean en=UiLanguage.english();
+        Button channel=new Button(a);
+        String[] choices=en?new String[]{"Stable","Beta"}:new String[]{"Стабильный","Тестовый"};
+        String title=en?"Update channel":"Канал обновлений";
+        Runnable refreshChannel=()->channel.setText(title+" · "+choices[prefs(a).getBoolean("beta",false)?1:0]);
+        refreshChannel.run();
+        channel.setOnClickListener(v -> new AlertDialog.Builder(a).setTitle(title)
+            .setSingleChoiceItems(choices,prefs(a).getBoolean("beta",false)?1:0,(dialog,index)->{
+                prefs(a).edit().putBoolean("beta",index==1).apply();
+                refreshChannel.run();
+                dialog.dismiss();
+                AppUpdates.check(a,true);
+            }).show());
+        box.addView(channel);
         Button checkNow=new Button(a);
         checkNow.setText((UiLanguage.english()?"Check for updates":"Проверить обновления")+" · "+AppUpdates.version(a));
         checkNow.setOnClickListener(v -> AppUpdates.check(a,true));

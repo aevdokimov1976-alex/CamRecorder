@@ -31,6 +31,7 @@ public final class AppUpdates extends Activity {
         conn.setUseCaches(false);
         conn.setRequestProperty("User-Agent","CamRecorder-Android");
         try {
+            if(conn.getResponseCode()==404) throw new FileNotFoundException("HTTP 404");
             if(conn.getResponseCode()!=200 || !"https".equals(conn.getURL().getProtocol()))
                 throw new IOException("HTTP "+conn.getResponseCode());
             try(InputStream in=conn.getInputStream()){
@@ -45,7 +46,10 @@ public final class AppUpdates extends Activity {
     private static boolean alive(Activity a){return !a.isFinishing() && !a.isDestroyed();}
     static void check(MainActivity a,boolean manual){
         SharedPreferences p=a.getSharedPreferences("recorder",MODE_PRIVATE);
-        long elapsed=System.currentTimeMillis()-p.getLong("lastCheck",0);
+        boolean beta=p.getBoolean("beta",false);
+        String branch=beta?"test":"main";
+        String checked="lastCheck."+branch;
+        long elapsed=System.currentTimeMillis()-p.getLong(checked,0);
         if(!manual && (!p.getBoolean("checkUpdates",true) || elapsed>=0 && elapsed<86400000)) return;
         if(!busy.compareAndSet(false,true)){
             if(manual) toast(a,tr("Проверка уже идёт","Already checking"));
@@ -59,29 +63,36 @@ public final class AppUpdates extends Activity {
                     return;
                 }
                 ByteArrayOutputStream out=new ByteArrayOutputStream();
-                fetch("https://raw.githubusercontent.com/vakdevelop/CamRecorder/main/releases/latest.json",out,32768);
+                fetch("https://raw.githubusercontent.com/vakdevelop/CamRecorder/"+branch+"/releases/latest.json",out,32768);
                 JSONObject info=new JSONObject(out.toString("UTF-8"));
                 int code=info.getInt("versionCode");
                 String name=info.getString("versionName");
-                if(!name.matches("[0-9]+[.][0-9]+[.][0-9]+")) throw new IOException("version");
+                if(!name.matches("[0-9]+[.][0-9]+[.][0-9]+"+(beta?"(-beta[.][0-9]+)?":""))) throw new IOException("version");
                 String url=info.getString("apkUrl");
                 String hash=info.getString("sha256");
                 if(!(ROOT+"v"+name+"/CamRecorder-"+name+".apk").equals(url) ||
                         !hash.matches("[a-fA-F0-9]{64}")) throw new IOException("Invalid release metadata");
                 String notes=info.getJSONObject("changelog").getString(UiLanguage.english()?"en":"ru");
-                p.edit().putLong("lastCheck",System.currentTimeMillis()).apply();
+                p.edit().putLong(checked,System.currentTimeMillis()).apply();
                 a.runOnUiThread(()->{
-                    if(!alive(a) || !a.foreground || !manual && !p.getBoolean("checkUpdates",true)) return;
+                    if(!alive(a) || !a.foreground || beta!=p.getBoolean("beta",false) || !manual && !p.getBoolean("checkUpdates",true)) return;
                     if(code<=current(a).getLongVersionCode()){
-                        if(manual) toast(a,tr("Обновлений нет","Up to date"));
+                        if(manual) toast(a,code<current(a).getLongVersionCode()?
+                            tr("Установлена более новая сборка. Дождитесь следующего выпуска.","Installed build is newer. Wait for the next release."):
+                            tr("Обновлений нет","Up to date"));
                         return;
                     }
-                    if(!manual && p.getInt("skipUpdate",0)==code) return;
+                    if(!manual && p.getInt("skipUpdate."+branch,0)==code) return;
                     new AlertDialog.Builder(a).setTitle("CamRecorder "+version(a)+" → "+name)
                         .setMessage(notes).setPositiveButton(tr("Обновить","Update"),(d,i)->download(a,name,code,url,hash))
                         .setNegativeButton(tr("Позже","Later"),null)
-                        .setNeutralButton(tr("Пропустить","Skip"),(d,i)->p.edit().putInt("skipUpdate",code).apply()).show();
+                        .setNeutralButton(tr("Пропустить","Skip"),(d,i)->p.edit().putInt("skipUpdate."+branch,code).apply()).show();
                 });
+            } catch(FileNotFoundException missing){
+                if(beta){
+                    p.edit().putLong(checked,System.currentTimeMillis()).apply();
+                    if(manual) a.runOnUiThread(()->toast(a,tr("Тестовых выпусков пока нет","No beta releases yet")));
+                } else error(a,missing,manual);
             } catch(Exception e){ error(a,e,manual); }
             finally {busy.set(false);}
         },"Update check").start();
