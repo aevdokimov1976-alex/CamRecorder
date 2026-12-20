@@ -118,6 +118,14 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
         }
     }
 
+    boolean foreground;
+    @Override protected void onPause(){ foreground=false; super.onPause(); }
+    @Override protected void onResume() {
+        foreground=true;
+        super.onResume();
+        if (!probe() && UiLanguage.selected(this) && allowed()) AppUpdates.check(this,false);
+    }
+
     private boolean languageChanged;
 
     void changeLanguage(boolean english) {

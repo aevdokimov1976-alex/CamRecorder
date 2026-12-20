@@ -44,6 +44,11 @@ final class RecorderDialogs {
         language.setSelection(UiLanguage.english()?1:0);
         languageRow.addView(language);
         box.addView(languageRow);
+        CheckBox updates=check(a,box,UiLanguage.english()?"Check for updates daily":"Проверять обновления раз в сутки","checkUpdates",true);
+        Button checkNow=new Button(a);
+        checkNow.setText((UiLanguage.english()?"Check for updates":"Проверить обновления")+" · "+AppUpdates.version(a));
+        checkNow.setOnClickListener(v -> AppUpdates.check(a,true));
+        box.addView(checkNow);
 
         boolean captureActive=a.captureActive();
         CheckBox auto=check(a,box,"Автозапись по зажиганию · GWM Adapter","gwmAuto",false);
@@ -91,7 +96,7 @@ final class RecorderDialogs {
         }
         new AlertDialog.Builder(a).setTitle(show("Настройки записи")).setView(scroll).setNegativeButton(show("Отмена"),null)
             .setPositiveButton(show("Применить"),(d,i) -> {
-                SharedPreferences.Editor edit=prefs(a).edit()
+                SharedPreferences.Editor edit=prefs(a).edit().putBoolean("checkUpdates",updates.isChecked())
                     .putInt("days",(Integer)days.getSelectedItem()).putBoolean("stamp",stamp.isChecked())
                     .putBoolean("hevc",hevc.isChecked()).putBoolean("warp",warp.isChecked())
                     .putBoolean(UsbRecording.FALLBACK_KEY,reserveHu.isChecked())

@@ -3,6 +3,7 @@
     [string] $JdkRoot = $env:JAVA_HOME,
     [string] $NdkRoot = $env:ANDROID_NDK_HOME,
     [string] $ClientDir = (Join-Path $PSScriptRoot 'vendor\arm64-v8a'),
+    [string] $SigningKey,
     [switch] $Camera2Only,
     [switch] $ReuseH9,
     [switch] $AccessProbe
@@ -51,6 +52,11 @@ try {
         $linkArgs += "$stage\resources.zip"
     }
     if (Test-Path 'app\src\main\assets') { $linkArgs += @('-A', 'app\src\main\assets') }
+    if ($Camera2Only) {
+        New-Item -ItemType Directory -Path "$stage/variant" | Out-Null
+        Set-Content "$stage/variant/camera2.txt" -Value Camera2 -Encoding ascii
+        $linkArgs += @('-A', "$stage/variant")
+    }
     Invoke-Checked $aapt $linkArgs
 
     $sources = Get-ChildItem -LiteralPath 'app\src\main\java', "$stage\generated" -Filter '*.java' -File -Recurse
@@ -102,7 +108,7 @@ try {
     Invoke-Checked "$buildTools\zipalign.exe" @('-f', '4', "$stage\base.apk", "$stage\aligned.apk")
 
     # This local development key is reused so builds can update the app in place.
-    $key = '.signing\recorder-dev.p12'
+    $key = if ($SigningKey) { (Resolve-Path -LiteralPath $SigningKey).Path } else { '.signing\recorder-dev.p12' }
     if (-not (Test-Path $key)) {
         Invoke-Checked $keytool @('-genkeypair', '-storetype', 'PKCS12', '-keystore', "$stage\new-key.p12", '-storepass', 'android', '-keypass', 'android', '-alias', 'recorder', '-dname', 'CN=Standalone Recorder Development', '-keyalg', 'RSA', '-keysize', '3072', '-validity', '10000')
         Move-Item -LiteralPath "$stage\new-key.p12" -Destination $key
