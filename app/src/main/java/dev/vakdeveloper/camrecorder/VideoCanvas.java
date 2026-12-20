@@ -47,7 +47,10 @@ final class VideoCanvas {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final SimpleDateFormat date = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT);
     private long lastLabel = -1;
-    private boolean warp, stamp;
+    private boolean warp, stamp, recordDirections;
+    private int[] directions;
+    // Map H9 inputs to screen cells, keeping each input paired with its pixel format.
+    private static final int[] CELL = {2,1,0,3};
     private boolean encoding;
 
     static Size layoutSize(List<Size> inputs) {
@@ -107,7 +110,8 @@ final class VideoCanvas {
         GLES20.glTexParameteri(type,GLES20.GL_TEXTURE_WRAP_T,GLES20.GL_CLAMP_TO_EDGE);
         return id[0];
     }
-    void open(Surface encoder, int w, int h, boolean stamp, boolean warp) {
+    void open(Surface encoder, int w, int h, boolean stamp, boolean warp, boolean recordDirections) {
+        this.recordDirections=recordDirections;
         width=w; height=h; this.stamp=stamp; this.warp=warp; encoding=encoder!=null;
         display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
         int[] val=new int[2];
@@ -154,6 +158,7 @@ final class VideoCanvas {
         if (h9!=null) {
             GLES20.glDeleteProgram(video);
             video=program(NATIVE_VIDEO);
+            if (sizes.size()==4) prepareDirections();
         }
         List<Surface> result = new ArrayList<>();
         for (Size size : sizes) {
@@ -199,7 +204,7 @@ final class VideoCanvas {
         long start=System.nanoTime();
         if (stamp) updateStamp();
         if (encoding) {
-            draw(width,height);
+            draw(width,height,recordDirections);
             timing.draw.since(start);
             start=System.nanoTime();
             EGLExt.eglPresentationTimeANDROID(display,record,pts);
@@ -214,7 +219,7 @@ final class VideoCanvas {
             if (EGL14.eglMakeCurrent(display,preview,preview,context) &&
                 EGL14.eglQuerySurface(display,preview,EGL14.EGL_WIDTH,wh,0) &&
                 EGL14.eglQuerySurface(display,preview,EGL14.EGL_HEIGHT,wh,1)) {
-                draw(wh[0],wh[1]);
+                draw(wh[0],wh[1],true);
                 if (!EGL14.eglSwapBuffers(display,preview)) preview(null);
             } else preview(null);
             timing.preview.since(start);
@@ -232,6 +237,28 @@ final class VideoCanvas {
         }
         return out.toString();
     }
+    private void prepareDirections() {
+        if (!stamp) label=program(LABEL);
+        String[] names=UiLanguage.english()
+            ? new String[]{"Front","Right","Rear","Left"}
+            : new String[]{"спереди","справа","сзади","слева"};
+        directions=new int[names.length];
+        Bitmap bitmap=Bitmap.createBitmap(144,40,Bitmap.Config.ARGB_8888);
+        Canvas canvas=new Canvas(bitmap);
+        Paint text=new Paint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(Color.WHITE);
+        text.setTextSize(27);
+        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTextAlign(Paint.Align.CENTER);
+        for (int i=0;i<names.length;i++) {
+            bitmap.eraseColor(0xb0202728);
+            canvas.drawText(names[i],72,29,text);
+            directions[i]=texture(GLES20.GL_TEXTURE_2D);
+            GLUtils.texImage2D(GLES20.GL_TEXTURE_2D,0,bitmap,0);
+        }
+        bitmap.recycle();
+    }
+
     private void updateStamp() {
         long epoch=System.currentTimeMillis()/1000;
         if (epoch==lastLabel) return;
@@ -247,7 +274,7 @@ final class VideoCanvas {
         GLES20.glVertexAttribPointer(pos,2,GLES20.GL_FLOAT,false,0,positions);
         GLES20.glVertexAttribPointer(uv,2,GLES20.GL_FLOAT,false,0,coords);
     }
-    private void draw(int w, int h) {
+    private void draw(int w, int h, boolean showDirections) {
         GLES20.glClearColor(0,0,0,1); GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
         int n=channels.size(), cols=columns(n), rows=(n+cols-1)/cols;
         use(video);
@@ -256,7 +283,10 @@ final class VideoCanvas {
             int cellW=w/cols, cellH=h/rows;
             double scale=Math.min((double)cellW/c.size.getWidth(),(double)cellH/c.size.getHeight());
             int vw=(int)(scale*c.size.getWidth()), vh=(int)(scale*c.size.getHeight());
-            GLES20.glViewport((i%cols)*cellW+(cellW-vw)/2,(rows-1-i/cols)*cellH+(cellH-vh)/2,vw,vh);
+            int cell=directions==null?i:CELL[i];
+            int x=(cell%cols)*cellW+(cellW-vw)/2;
+            int y=(rows-1-cell/cols)*cellH+(cellH-vh)/2;
+            GLES20.glViewport(x,y,vw,vh);
             if (h9==null) GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(video,"matrix"),1,false,c.matrix,0);
             else {
                 GLES20.glUniform1i(GLES20.glGetUniformLocation(video,"mode"),h9.pixelMode(i));
@@ -265,9 +295,20 @@ final class VideoCanvas {
             GLES20.glUniform1f(GLES20.glGetUniformLocation(video,"warp"),warp && n==4 ? 0.22f:0f);
             GLES20.glBindTexture(h9==null?OES:GLES20.GL_TEXTURE_2D,c.tex);
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);
+            if (directions!=null && showDirections) {
+                int lh=Math.max(1,Math.min(vh/12,vw/24));
+                use(label);
+                GLES20.glViewport(x+vw/50,y+vh-vh/40-lh,Math.max(1,lh*144/40),lh);
+                GLES20.glEnable(GLES20.GL_BLEND);
+                GLES20.glBlendFunc(GLES20.GL_ONE,GLES20.GL_ONE_MINUS_SRC_ALPHA);
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,directions[cell]);
+                GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);
+                GLES20.glDisable(GLES20.GL_BLEND);
+                use(video);
+            }
         }
         if (stamp) {
-            use(label); int lw=Math.max(1,w*32/100);
+            use(label); int lw=Math.max(1,w*16/100);
             GLES20.glViewport(w/100,h/60,lw,Math.max(1,lw*40/355));
             GLES20.glEnable(GLES20.GL_BLEND); GLES20.glBlendFunc(GLES20.GL_ONE,GLES20.GL_ONE_MINUS_SRC_ALPHA);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,labelTex); GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);

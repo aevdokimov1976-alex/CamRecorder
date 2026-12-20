@@ -77,6 +77,7 @@ final class RecorderDialogs {
         Spinner localLimit=number(a,box,"Архив в памяти ГУ, ГиБ",ClipStore.LOCAL_LIMIT_KEY,
                 ClipStore.DEFAULT_LOCAL_GIB,1,2,4,8,16,32);
         Spinner minutes=number(a,box,"Длина ролика, мин","segmentMinutes",5,1,3,5);
+        CheckBox directions=check(a,box,UiLanguage.english()?"Camera labels in video":"Подписи камер на видео","directions",true);
         CheckBox stamp=check(a,box,"Дата и время на видео","stamp",true);
         CheckBox warp=check(a,box,"Коррекция «рыбьего глаза» для 4 камер","warp",false);
         CheckBox hevc=check(a,box,"H.265, если доступен","hevc",false);
@@ -112,6 +113,7 @@ final class RecorderDialogs {
             .setPositiveButton(show("Применить"),(d,i) -> {
                 SharedPreferences.Editor edit=prefs(a).edit().putBoolean("checkUpdates",updates.isChecked())
                     .putInt("days",(Integer)days.getSelectedItem()).putBoolean("stamp",stamp.isChecked())
+                    .putBoolean("directions",directions.isChecked())
                     .putBoolean("hevc",hevc.isChecked()).putBoolean("warp",warp.isChecked())
                     .putBoolean(UsbRecording.FALLBACK_KEY,reserveHu.isChecked())
                     .putInt(ClipStore.LOCAL_LIMIT_KEY,(Integer)localLimit.getSelectedItem())

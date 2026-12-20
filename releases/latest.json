@@ -1,10 +1,10 @@
 {
-  "versionName": "1.0.1",
-  "versionCode": 30,
-  "apkUrl": "https://github.com/vakdevelop/CamRecorder/releases/download/v1.0.1/CamRecorder-1.0.1.apk",
-  "sha256": "2e110801387b6d33de258a0f786c0fc51bc2d41ad0d232923b42bea1218b14fc",
+  "versionName": "1.1.0-beta.1",
+  "versionCode": 31,
+  "apkUrl": "https://github.com/vakdevelop/CamRecorder/releases/download/v1.1.0-beta.1/CamRecorder-1.1.0-beta.1.apk",
+  "sha256": "1ba558876946b69a4a0e378ef182b03b999a107bd6a225a3623c4afdc1fe9306",
   "changelog": {
-    "en": "Choose stable or beta updates in Settings.",
-    "ru": "В настройках можно выбрать стабильный или тестовый канал обновлений."
+    "en": "Front and right on top, rear and left below. Optional camera labels in recordings. Half-size date and time.",
+    "ru": "Верхний ряд — спереди и справа, нижний — сзади и слева. Подписи камер на видео можно отключить. Дата и время уменьшены вдвое."
   }
 }

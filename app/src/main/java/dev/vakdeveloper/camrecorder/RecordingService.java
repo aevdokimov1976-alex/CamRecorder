@@ -305,7 +305,7 @@ public final class RecordingService extends Service {
             }
             canvas=new VideoCanvas();
             canvas.open(encoder==null?null:encoder.input(),videoSize.getWidth(),videoSize.getHeight(),
-                    prefs.getBoolean("stamp",true),prefs.getBoolean("warp",false));
+                    prefs.getBoolean("stamp",true),prefs.getBoolean("warp",false),prefs.getBoolean("directions",true));
             List<Surface> inputs=canvas.inputs(sizes,worker,h9);
             canvas.preview(preview);
             if (h9==null) {
