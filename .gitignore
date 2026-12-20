@@ -33,3 +33,13 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Local signing, firmware libraries and recordings
+/.signing/
+/dist/
+/vendor/
+*.p12
+*.mp4
+*.h264
+*.hevc
+/Diagnostics/

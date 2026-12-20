@@ -1,0 +1,465 @@
+Недоступна папка 	Folder unavailable 
+Нет доступа к 	Cannot access 
+Не удалось создать папку 	Could not create folder 
+USB · недоступен файл 	USB · File unavailable 
+USB · имя уже занято 	USB · Name already in use 
+Не удалось завершить запись 	Could not finalize 
+Перенос отложен · 	Transfer deferred · 
+CamRecorder · архив	CamRecorder · Archive
+Перенос на USB	USB transfer
+Проверка архива	Checking archive
+Происшествие · 	Incident · 
+ из 	 of 
+каталог недоступен	folder unavailable
+ · выберите папку USB	 · Select a USB folder
+H9 · Штатные камеры	H9 · Factory cameras
+Камера 	Camera 
+Общий кадр · 	Multi-camera view · 
+Камера не выдаёт видеопоток	Camera is not providing video
+Настройка видеопотока: 	Video stream setup: 
+Отключена камера 	Camera disconnected: 
+. Проверьте доступность штатной системы.	. Check the factory camera system.
+ недоступна (Camera2, код 	 unavailable (Camera2, code 
+Запуск камеры: 	Starting camera: 
+Прошивка отклонила конфигурацию камеры 	Head unit rejected the configuration for camera 
+Не удалось создать каталог в памяти ГУ	Could not create a folder in head unit storage
+Память ГУ · не удалось открыть 	Head unit storage · Could not open 
+Мало места в памяти ГУ	Not enough space in head unit storage
+Не удалось создать файл для записи	Could not create the recording file
+Запись не содержит данных	Recording contains no data
+Не удалось завершить ролик	Could not finalize the clip
+Проверка лимита архива в ГУ	Checking head unit archive limit
+Уже завершённый ролик	Clip already finalized
+Выбранная флешка отключена. Подключите её или выберите папку USB.	The selected USB drive is disconnected. Reconnect it or select another USB folder.
+Отчёт сохранён и проверен\nDiagnostics/	Report saved and verified\nDiagnostics/
+Ошибка записи в выбранную папку USB · 	Could not write to the selected USB folder · 
+Нет подключённых съёмных томов для записи. Проверьте подключение или нажмите «Сохранить как…».	No removable drive available for writing. Check the connection or use “Save as…”.
+Выберите накопитель	Select a drive
+Отмена	Cancel
+ · подключён, сохранить отчёт не удалось.	 · Connected, but the report could not be saved.
+Отчёт сохранён и проверен\n	Report saved and verified\n
+\nДоступ к общим папкам не выдан.	\nShared folder access denied.
+\nВыберите папку USB для доступа на запись или сохраните TXT в память ГУ.	\nSelect a writable USB folder or save the TXT report to the head unit.
+Загрузки недоступны · 	Downloads unavailable · 
+Копия сохранена в закрытой папке приложения.\n	Copy saved in the app’s private folder.\n
+\nДля передачи используйте «Копировать» или «Сохранить как…».	\nUse “Copy” or “Save as…” to share it.
+Ошибка записи в память ГУ · 	Could not write to head unit storage · 
+Содержимое файла повреждено	File contents are corrupt
+Не удалось завершить сохранение отчёта	Could not finalize the report
+Содержимое отчёта повреждено	Report contents are corrupt
+Выбор файла недоступен. Используйте «TXT на USB» или «TXT в ГУ».	The system file picker is unavailable. Use “TXT to USB” or “TXT to head unit”.
+Папка недоступна	Folder unavailable
+Отчёт сохранён в выбранной папке	Report saved to the selected folder
+Ошибка экспорта. 	Export failed. 
+Нет соединения с Android Automotive	No connection to Android Automotive
+Служба автомобиля недоступна	Car service unavailable
+Приложению недоступна библиотека android.car	The app cannot access the android.car library
+Не удалось подключиться к android.car	Could not connect to android.car
+Зажигание — 	Ignition — 
+\nСелектор КПП — 	\nGear selector — 
+Служба свойств автомобиля недоступна	Car property service unavailable
+служба вернула null	service returned null
+значение недоступно · статус 	value unavailable · status 
+значение не получено	no value received
+не определено (0)	undefined (0)
+получено значение 	received value 
+недоступно	unavailable
+ГУ не сообщает зажигание	Head unit does not report ignition state
+Ожидание зажигания	Waiting for ignition
+ГУ не сообщает положение КПП	Head unit does not report gear position
+Пауза в режиме P	Paused in Park
+ГУ не разрешило чтение зажигания или КПП	Head unit denied access to ignition or gear data
+Потеряна связь с автомобилем	Lost connection to the vehicle
+. Зажигание и КПП недоступны.	. Ignition and gear data are unavailable.
+. Отключите учёт зажигания для ручного запуска.	. Disable ignition monitoring for manual recording.
+Штатная служба не подтверждена	Factory service could not be verified
+Неизвестный интерфейс GWM	Unknown GWM interface
+Метод чтения не поддерживается	Read method is unsupported
+Ожидание GWM Adapter	Waiting for GWM Adapter
+Нет разрешения GET_DATA	GET_DATA permission missing
+Служба GWM недоступна	GWM service unavailable
+GwmAdapterService не найдена	GwmAdapterService not found
+Нет ответа GWM	No response from GWM
+Потеряна связь с GWM	Lost connection to GWM
+Нет достоверного сигнала · 	No valid signal · 
+Модуль H9 не загружен — 	H9 module could not load — 
+Клиент QCarCam 4.6 загружен. Доступ к кадрам проверяется отдельно.	QCarCam 4.6 client loaded. Frame access is checked separately.
+Ошибка загрузки клиента QCarCam — 	Could not load QCarCam client — 
+неизвестный формат	unknown format
+Обнаружено входов AIS — 	AIS inputs detected — 
+QCarCam · список входов получен, запуск камер не подтверждён	QCarCam · Inputs listed, camera startup unconfirmed
+QCarCam · начато подключение к AIS, результат пока не получен	QCarCam · Connecting to AIS, result pending
+QCarCam · входы	QCarCam · Inputs
+Последний сеанс QCarCam	Last QCarCam session
+\nВход 	\nInput 
+ · кадров 	 · Frames 
+\nОшибка проверки — 	\nCheck failed — 
+Доступ ГУ 0.4 · 	Head unit access 0.4 · 
+\n\nДАННЫЕ АВТОМОБИЛЯ\n	\n\nVEHICLE DATA\n
+Ошибка Android Automotive — 	Android Automotive error — 
+\nИсточник — 	\nSource — 
+\nСостояние — 	\nStatus — 
+\n\nЗАЖИГАНИЕ · GWM ADAPTER	\n\nIGNITION · GWM ADAPTER
+\nАвтозапись — 	\nAutomatic recording — 
+включена	enabled
+выключена	disabled
+выдано	granted
+нет	none
+\nСигнал — 	\nSignal — 
+нет данных	no data
+\nЗапуск — 	\nStarted — 
+\nОстановка — 	\nStopped — 
+\nПоследний закрытый MP4 — 	\nLast finalized MP4 — 
+\n\nПРОВЕРКА ВИДЕО\n	\n\nVIDEO CHECK\n
+Проверка ещё не запускалась	Check has not been run
+\nПоследняя ошибка — 	\nLast error — 
+\nПоследний этап — 	\nLast step — 
+\n\nПРОБНЫЙ MP4 В ПАМЯТИ ГУ\n	\n\nTEST MP4 IN HEAD UNIT STORAGE\n
+\n\nПОСЛЕДНИЙ СБОЙ JAVA\n	\n\nLAST JAVA CRASH\n
+\n\nШТАТНЫЕ КАМЕРЫ H9\n	\n\nH9 FACTORY CAMERAS\n
+\nСеанс от 	\nSession started 
+Сеансов QCarCam пока нет	No QCarCam sessions yet
+\n\nКАМЕРЫ ANDROID\nРазрешение камеры — 	\n\nANDROID CAMERAS\nCamera permission — 
+не выдано	denied
+\nВходов Camera2 — 	\nCamera2 inputs — 
+\n\nНАКОПИТЕЛИ\n	\n\nSTORAGE\n
+\nРезервная запись в ГУ · 	\nHead unit fallback · 
+\nПапка USB через Android · 	\nUSB folder via Android · 
+доступ настроен	access configured
+не выбрана	not selected
+\nРолик в ГУ · 	\nHead unit clip length · 
+ мин	 min
+\nЛимит архива в ГУ · 	\nHead unit archive limit · 
+ ГиБ	 GiB
+\nХранение на USB · 	\nUSB retention · 
+ дн.	 days
+\nПеренос · 	\nTransfer · 
+ещё не запускался	not started yet
+\nПоследнее событие · 	\nLast event · 
+\n\nВИДЕОКОДЕРЫ\nПрофиль проверки · 1280×720 · 	\n\nVIDEO ENCODERS\nTest profile · 1280×720 · 
+ кадр/с · 	 fps · 
+ Мбит/с	 Mbps
+\n\nГОЛОВНОЕ УСТРОЙСТВО\n	\n\nHEAD UNIT\n
+\nСборка — 	\nBuild — 
+\nПлатформа — 	\nPlatform — 
+\nОЗУ — доступно 	\nRAM — Available 
+%.1f ГиБ	%.1f GiB
+\n\nОБОРУДОВАНИЕ ANDROID	\n\nANDROID HARDWARE
+\nМикрофон — 	\nMicrophone — 
+\nВидимых USB-устройств — 	\nVisible USB devices — 
+\nСписок USB недоступен — 	\nUSB list unavailable — 
+Акселерометр	Accelerometer
+Гироскоп	Gyroscope
+Магнитометр	Magnetometer
+не виден приложению	not visible to the app
+\nДатчики недоступны — 	\nSensors unavailable — 
+заявлено системой	reported by system
+не заявлено системой	not reported by system
+нет входа Surface	no Surface input
+размер и частота заявлены	resolution and frame rate advertised
+размер или частота не поддерживаются	resolution or frame rate unsupported
+ · кодер отсутствует	 · Encoder unavailable
+Подключение…	Connecting…
+Камера	Camera
+Начать запись	Start recording
+Происшествие	Incident
+Происшествие · подготовка копии…	Incident · Preparing copy…
+Настройки	Settings
+Архив	Archive
+Доступ ГУ	Head unit access
+Диагностика	Diagnostics
+Обновить камеры	Refresh cameras
+Источник видео	Video source
+Закрыть	Close
+Автозапись · GWM Adapter	Auto recording · GWM Adapter
+Отключить автозапись	Disable auto recording
+Остановить	Stop recording
+Разрешить камеру	Allow camera access
+Перенос на USB после закрытия ролика	Transfer to USB after finalizing the clip
+Проверка · кадры получены	Check · Frames received
+Разрешите доступ к камере для записи видео	Allow camera access to record video
+Нет доступных видеовходов. Откройте диагностику.	No video inputs available. Open Diagnostics.
+Готов к записи	Ready to record
+Запись остановлена	Recording stopped
+Ролики по 	Clip length 
+ мин · хранение на USB 	 min · USB retention 
+ дн.\nПосле запуска можно свернуть приложение	 days.\nYou can minimize the app while recording.
+Доступ ГУ · 0.4	Head unit access · 0.4
+Разрешения	Permissions
+Обновить	Refresh
+Проверяю оборудование ГУ…	Checking head unit hardware…
+Камеры · 15 с	Camera test · 15 s
+MP4 в ГУ · 10 с	MP4 to head unit · 10 s
+TXT на USB	TXT to USB
+TXT в ГУ	TXT to head unit
+Сохранить как…	Save as…
+Копировать	Copy
+нет доступных источников	no video sources available
+нет связи с записью	recorder disconnected
+Отчёт скопирован	Report copied
+Сохранение…	Saving…
+Экспорт диагностики	Export diagnostics
+Отчёт сохранён	Report saved
+Выбрать папку USB	Select USB folder
+ · папки созданы, доступ сохранён	 · Folders created and access saved
+Доступ к флешке	USB drive access
+Автозапись по зажиганию · GWM Adapter	Ignition-based recording · GWM Adapter
+Камеры H9 · запуск при включении зажигания, включая P. При выключении ролик сохраняется. Ожидание возобновляется после загрузки ГУ.	H9 cameras start with the ignition, including in Park. The current clip is saved when the ignition is switched off. Monitoring resumes after the head unit starts.
+Хранить на USB, дней	USB retention, days
+Писать в память ГУ без доступной флешки	Record to head unit if USB is unavailable
+Архив в памяти ГУ, ГиБ	Head unit archive limit, GiB
+Длина ролика, мин	Clip length, min
+Дата и время на видео	Date and time on video
+Коррекция «рыбьего глаза» для 4 камер	Fisheye correction for four cameras
+H.265, если доступен	H.265 when available
+Учитывать зажигание через Android Automotive	Use ignition state from Android Automotive
+Записывать и в режиме P	Record in Park as well
+Запуск штатных камер H9 после загрузки ГУ	Start H9 cameras when the head unit boots
+Битрейт, Мбит/с	Bitrate, Mbps
+Частота, до кадров/с	Frame rate limit, fps
+При отключении USB кадры остаются в оперативной памяти до 10 с. Затем запись приостанавливается до подключения флешки. Если включён резерв, запись продолжится в ГУ. «Остановить» отменяет ожидание.\n«Происшествие» копирует вчерашние и сегодняшние ролики до нажатия. Копии хранятся до ручного удаления.	If USB disconnects, frames are buffered in RAM for up to 10 seconds. Recording then pauses until a drive is connected. If fallback is enabled, recording continues on the head unit. Stop cancels the wait.\n“Incident” copies yesterday’s and today’s clips up to the time you press it. Copies are kept until deleted manually.
+\nДлина ролика и параметры видео применятся при следующем запуске записи. Режим запуска можно изменить после остановки.	\nClip length and video settings apply the next time recording starts. Stop recording to change the startup mode.
+Сменить папку USB	Change USB folder
+Настройки записи	Recording settings
+Применить	Apply
+Список роликов USB	USB video list
+Защищён  ·  	Protected  ·  
+%.1f МБ	%.1f MiB
+Завершённых роликов пока нет.	No finalized clips yet.
+На ГУ отсутствует системный выбор файла	The system file picker is unavailable
+Копия сохранена	Copy saved
+Ошибка экспорта: 	Export failed: 
+запись и чтение проверены	read and write verified
+папка недоступна	folder unavailable
+ошибка чтения	read error
+не удалось удалить пробный файл	could not delete the test file
+Память ГУ · 	Head unit storage · 
+ · свободно %.1f ГиБ	 · %.1f GiB free
+\nДоступ к общим папкам Android 9 — 	\nAndroid 9 shared folder access — 
+выдан	granted
+не выдан	denied
+только чтение	read-only
+\nСъёмные тома не обнаружены	\nNo removable volumes found
+ · подключён · 	 · Connected · 
+путь не выдан	no path reported
+\n  Каталог для записи не найден	\n  No writable folder found
+Запись с камер	Camera recording
+Подготовка MP4 в памяти ГУ…	Preparing MP4 in head unit storage…
+Подключение камер…	Connecting cameras…
+Проверка прервана	Check interrupted
+Происшествие · запрос сохранён	Incident · Request saved
+Подключение GWM Adapter…	Connecting to GWM Adapter…
+Проверка прервана пользователем	Check stopped by user
+Зажигание включено · подключение камер	Ignition on · Connecting cameras
+Зажигание выключено	Ignition off
+ · ожидание запуска	 · Waiting to start
+Завершение последнего ролика…	Finalizing the last clip…
+CamRecorder · по зажиганию	CamRecorder · Ignition
+Стоп	Stop
+Источник не выбран	No source selected
+ · Пробная запись начата, результат пока не получен	 · Test recording started, result pending
+ · MP4 в ГУ	 · MP4 in head unit storage
+ · без записи	 · No recording
+Проверка начата, итог пока не получен	Check started, result pending
+Подключение к автомобилю…	Connecting to vehicle…
+Нет доступных камер	No cameras available
+Подключение камер	Connecting cameras
+Кодер H.264 · файл в памяти ГУ	H.264 encoder · Writing to head unit storage
+Запуск видеокодера и открытие файла	Starting the video encoder and opening the file
+Кодер запущен · 	Encoder started · 
+Нет кадров с одного или нескольких входов	No frames from one or more inputs
+Нет кадров · повторное подключение 	No frames · Reconnecting 
+ из 3	 of 3
+Пробная запись · память ГУ · 	Test recording · Head unit storage · 
+ из 10 с	 of 10 s
+Кодек не выдал видеоданные	Encoder returned no video
+Пробная запись завершена	Test recording completed
+Поток прервался	Stream interrupted
+Проверка завершена. Видеопоток получен.	Check completed. Video received.
+Проверка завершена. К концу проверки поток прервался.	Check completed. The stream dropped before the end.
+Проверка не пройдена. 	Check failed. 
+Запись остановлена. 	Recording stopped. 
+Повтор через 	Retry in 
+ с · 	 s · 
+Отключение камер	Disconnecting cameras
+Завершение MP4	Finalizing MP4
+Повторное открытие MP4	Reopening MP4
+\nОшибка MP4 · 	\nMP4 error · 
+ · завершение сеанса	 · Finalizing session
+Завершение фоновой записи	Stopping background recording
+Проверка окончена · ресурсы освобождены	Check ended · Resources released
+Запись окончена · ресурсы освобождены	Recording ended · Resources released
+Пробный MP4 не создан	Test MP4 was not created
+В пробном MP4 недостаточно кадров	The test MP4 contains too few frames
+MP4 проверен · %.1f с · %.1f МБ · %d×%d · %.2f Мбит/с\n%s	MP4 verified · %.1f s · %.1f MiB · %d×%d · %.2f Mbps\n%s
+MP4 проверен	MP4 verified
+ МБ	 MiB
+В пробном MP4 отсутствует видеодорожка H.264	The test MP4 contains no H.264 video track
+Кодер уже запущен	Encoder already started
+Некорректный формат видео	Invalid video format
+Нет доступного кодера 	No available encoder for 
+ кадр/с	 fps
+Запись · USB · 	Recording · USB · 
+Запись · ГУ · 	Recording · Head unit · 
+Флешка отключена	USB drive disconnected
+Резервная запись в ГУ отключена	Head unit fallback is disabled
+Пустой буфер кодера	Empty encoder buffer
+Накопитель недоступен	Storage unavailable
+Ошибка записи USB · 	USB write error · 
+Кодер не сообщил формат видеопотока	Encoder did not report the video format
+Ошибка завершения USB · 	USB finalization error · 
+Истекло время ожидания завершения кодера	Timed out waiting for the encoder to finish
+На ГУ недоступен системный выбор папки USB	The system USB folder picker is unavailable on this head unit
+Выберите папку на съёмной флешке	Select a folder on a removable USB drive
+Не удалось определить флешку	Could not identify the USB drive
+Android не выдал доступ на чтение и запись	Android did not grant read and write access
+Выберите подключённую съёмную флешку	Select a connected removable USB drive
+Проверка записи на флешку не прошла	USB write test failed
+Не удалось удалить пробный файл на USB	Could not delete the USB test file
+Не удалось запомнить папку USB	Could not save the selected USB folder
+Выберите папку USB снова · доступ отозван	Select the USB folder again · Access was revoked
+Нет доступа к папке USB	Cannot access the USB folder
+USB · имя папки уже занято 	USB · Folder name already in use 
+Не удалось создать на USB · 	Could not create on USB · 
+Android изменил имя на USB · 	Android changed the name on USB · 
+Документ USB недоступен	USB document unavailable
+Не удалось проверить размер 	Could not verify the size of 
+Не удалось прочитать 	Could not read 
+Не удалось открыть на запись 	Could not open for writing 
+Не удалось сохранить на USB · 	Could not save to USB · 
+Не найден записанный файл · 	Saved file not found · 
+Подключите флешку или разрешите запись в ГУ	Connect a USB drive or enable head unit recording
+Пустой ролик USB	Empty USB clip
+Имя файла на USB уже занято	File name already in use on USB
+Не удалось закрыть MP4 на USB · 	Could not finalize MP4 on USB · 
+Не удалось сохранить запрос	Could not save the incident request
+Некорректное имя ролика	Invalid clip name
+Недоступен каталог 	Directory unavailable 
+Происшествие · ждём завершения ролика	Incident · Waiting for the clip to finalize
+Не удалось завершить запрос	Could not complete the incident request
+Происшествие · записей за два дня нет	Incident · No recordings for the two-day window
+ · файлов 	 · Files 
+Ожидание USB · в ГУ 	Waiting for USB · In head unit storage 
+USB · не удалось удалить старый ролик	USB · Could not delete an old clip
+На USB · 	To USB · 
+USB подключён	USB connected
+На USB перенесено · 	Transferred to USB · 
+Копия проверена · не удалось удалить оригинал из ГУ	Copy verified · Could not delete the head unit original
+Флешка слишком мала для ролика	USB drive is too small for the clip
+На USB мало места для ролика	Not enough room on USB for the clip
+Не удалось освободить место на USB	Could not free up space on USB
+Мало места в ГУ в пределах лимита. Подключите USB или увеличьте лимит.	Head unit archive limit reached. Connect a USB drive or increase the limit.
+ГУ · не удалось удалить старый ролик	Head unit · Could not delete an old clip
+USB · не удалось повторить перенос	USB · Could not retry the transfer
+USB недоступен или слишком мал	USB drive unavailable or too small
+USB · освободите место для копии	USB · Free up space for the copy
+Приоритет у происшествия	Incident export has priority
+USB · не удалось освободить место	USB · Could not free up space
+Память ГУ недоступна	Head unit storage unavailable
+Недоступен ролик 	Clip unavailable 
+USB · уже есть другой файл с этим именем	USB · A different file already has this name
+На USB мало места · освободите место для копии	Not enough room on USB. Free up space for the copy.
+USB · копия не прошла проверку	USB · Copy failed verification
+USB · не удалось подтвердить перенос	USB · Could not verify the transfer
+Отправка кадра в кодек	Sending frame to encoder
+Длительность %.1f с	Duration %.1f s
+ · %.1f кадр/с	 · %.1f fps
+Настроить USB	Set up USB
+Папка вне флешки	Folder is outside the USB drive
+ · откройте настройку USB	 · Open USB setup
+Подключите флешку	Connect a USB drive
+USB готов к записи. Папка для записи доступна.	USB is ready for recording. The recording folder is writable.
+Если разрешение «Файлы» недоступно или не помогает, распакуйте USB-архив в корень флешки на ПК. Приложение проверит готовые папки при подключении.	If the Storage permission is unavailable or does not help, extract the USB ZIP to the root of the drive on a PC. The app will check the prepared folders when you connect the drive.
+Разрешения Android	Android permissions
+Откройте разрешения приложения в настройках ГУ	Open the app permissions in the head unit settings
+Путь к флешке недоступен	USB path unavailable
+Флешка доступна только для чтения	USB drive is read-only
+Android не предоставил папку приложения на флешке	Android did not provide an app folder on the USB drive
+Не удалось подготовить папку приложения на флешке	Could not prepare the app folder on the USB drive
+Папка создана	Folder created
+Папка не появилась	Folder still missing
+Проверка в готовой папке	Test in existing folder
+Не удалось убрать пробную папку	Could not remove the test folder
+mount недоступен	mount unavailable
+mount.mkdirs недоступен	mount.mkdirs unavailable
+Нет доступного видеокодера	No suitable video encoder
+Последний запущенный формат	Last started video format
+Записанный видеопоток	Recorded video stream
+Отклонённые настройки кодера	Rejected encoder configurations
+Кодек изменил формат	Encoder changed format
+Профили не указаны · лимиты Android 9 · проверка при запуске	No profiles reported · Android 9 defaults · tested at startup
+Режимы битрейта	Bitrate modes
+Масштаб записи, %	Recording scale, %
+ГУ · пробный	Head unit · test
+Оригинал в ГУ будет удалён после проверки копии на USB.	The original on the head unit will be deleted after verifying the USB copy.
+Перенести на USB	Move to USB
+Ролик перенесён на USB	Video moved to USB
+Ошибка переноса	Transfer failed
+Ролик уже перенесён или недоступен в ГУ	Recording already moved or unavailable on head unit
+Ролик уже переносится	Recording transfer already in progress
+Скорость USB	USB speed
+Дождитесь окончания записи, переноса или теста USB	Wait for recording, transfer or USB test to finish
+Запись и проверка 16 МиБ…	Writing and verifying 16 MiB…
+Скрыть	Hide
+Для теста нужно 48 МиБ на USB	The test requires 48 MiB free on USB
+Ошибка теста USB	USB test failed
+ошибка проверки данных	data verification failed
+Не удалось удалить	Could not delete
+для видео	video requires
+Запись 256 КиБ, макс.	Write 256 KiB, max.
+МиБ, макс.	MiB, max.
+МиБ	MiB
+МБ/с	MB/s
+мс	ms
+Блоков от 200 мс	Blocks taking at least 200 ms
+чтение проверено	read verified
+Последний ролик USB	Last USB clip
+Последний ролик ГУ	Last head unit clip
+Среднее, мс / максимум, мс / от 200 мс / всего	Mean ms / max ms / at least 200 ms / total
+Интервалы кадров MP4	MP4 frame intervals
+Камеры и загрузка текстур	Capture and texture upload
+Отрисовка видео	Video rendering
+Передача кадра кодеру	Encoder input
+Получение буфера кодера	Encoder output dequeue
+Запись в MediaMuxer	MediaMuxer write
+Передача в буфер USB	USB enqueue
+Запуск MediaMuxer на USB	Starting USB MediaMuxer
+ОШИБКИ ЗАПИСИ	RECORDING ERRORS
+СОБЫТИЯ НАКОПИТЕЛЕЙ ANDROID	ANDROID STORAGE EVENTS
+Повтор запуска кодера	Retrying encoder startup
+Запуск записи	Starting recording
+Запись видео	Recording video
+Ожидание очереди USB при закрытии	Draining USB queue on close
+Синхронизация и переименование USB	USB sync and rename
+Пик буфера USB	Peak USB buffer
+ожиданий места	waits for buffer space
+буфер заполнен, накопитель не успевает	buffer full, drive too slow
+недопустимый размер кадра	invalid frame size
+запись не завершена	recording incomplete
+Проверка накопителя	Storage check
+Предпросмотр	Preview
+Опоздание цикла	Scheduling delay
+Профили и уровни	Profiles and levels
+аппаратный	hardware
+программный	software
+тип не определён	type unknown
+выравнивание	alignment
+В пробном MP4 отсутствует видеодорожка	The test MP4 has no video track for
+Разрешение Android на запись в общие папки не выдано.	Android has not granted permission to write to shared folders.
+Распакуйте USB-архив в корень флешки или сохраните диагностику в память ГУ.	Extract the USB ZIP to the drive root or save diagnostics to head unit storage.
+ВОССТАНОВЛЕНИЕ ЗАПИСИ USB	USB RECORDING RECOVERY
+USB недоступен · кадры в оперативной памяти	USB unavailable · buffering in RAM
+Ожидание USB · запись возобновится автоматически	Waiting for USB · recording will resume automatically
+USB восстановлен	USB reconnected
+Запись в ГУ	Recording on head unit
+Запись MP4	Recording MP4
+истекло время ожидания флешки	USB reconnect timed out
+буфер переподключения заполнен	USB reconnect buffer full
+нет ключевого кадра в буфере	no keyframe in buffer
+Кадры из буфера USB не сохранены	Buffered USB frames were not saved
+Продолжение исходного MP4	Resuming the original MP4
+Закрыт прерванный MP4	Finalized interrupted MP4
+Новый MP4 после отключения	New MP4 after disconnect
+Подготовка MP4 на USB	Preparing MP4 on USB
+Запись в fMP4	Writing fragmented MP4
+Синхронизация фрагментов USB	Syncing MP4 fragments to USB
