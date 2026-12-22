@@ -76,17 +76,18 @@ public final class AppUpdates extends Activity {
                 p.edit().putLong(checked,System.currentTimeMillis()).apply();
                 a.runOnUiThread(()->{
                     if(!alive(a) || !a.foreground || beta!=p.getBoolean("beta",false) || !manual && !p.getBoolean("checkUpdates",true)) return;
-                    if(code<=current(a).getLongVersionCode()){
-                        if(manual) toast(a,code<current(a).getLongVersionCode()?
+                    PackageInfo installed=current(a);
+                    if(!UpdatePolicy.accepts(installed.getLongVersionCode(),installed.versionName,code,name,beta)){
+                        if(manual) toast(a,code<installed.getLongVersionCode()?
                             tr("Установлена более новая сборка. Дождитесь следующего выпуска.","Installed build is newer. Wait for the next release."):
                             tr("Обновлений нет","Up to date"));
                         return;
                     }
-                    if(!manual && p.getInt("skipUpdate."+branch,0)==code) return;
+                    if(!manual && name.equals(p.getString("skippedVersion."+branch,""))) return;
                     new AlertDialog.Builder(a).setTitle("CamRecorder "+version(a)+" → "+name)
-                        .setMessage(notes).setPositiveButton(tr("Обновить","Update"),(d,i)->download(a,name,code,url,hash))
+                        .setMessage(notes).setPositiveButton(tr("Обновить","Update"),(d,i)->download(a,name,code,url,hash,beta))
                         .setNegativeButton(tr("Позже","Later"),null)
-                        .setNeutralButton(tr("Пропустить","Skip"),(d,i)->p.edit().putInt("skipUpdate."+branch,code).apply()).show();
+                        .setNeutralButton(tr("Пропустить","Skip"),(d,i)->p.edit().putString("skippedVersion."+branch,name).apply()).show();
                 });
             } catch(FileNotFoundException missing){
                 if(beta){
@@ -106,7 +107,7 @@ public final class AppUpdates extends Activity {
         toast(a,tr("Остановите запись и дождитесь завершения операций с USB","Stop recording and wait for USB operations to finish"));
         return false;
     }
-    private static void download(MainActivity a,String name,int code,String url,String hash){
+    private static void download(MainActivity a,String name,int code,String url,String hash,boolean beta){
         if(!idle(a)) return;
         if(!a.getPackageManager().canRequestPackageInstalls()){
             try {
@@ -130,7 +131,7 @@ public final class AppUpdates extends Activity {
                     throw new IOException("SHA-256");
                 PackageInfo old=current(a),next=a.getPackageManager().getPackageArchiveInfo(apk.getPath(),PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES);
                 if(next==null || !old.packageName.equals(next.packageName) || next.getLongVersionCode()!=code ||
-                   code<=old.getLongVersionCode() || !name.equals(next.versionName) || next.signingInfo==null ||
+                   !UpdatePolicy.accepts(old.getLongVersionCode(),old.versionName,code,name,beta) || !name.equals(next.versionName) || next.signingInfo==null ||
                    !Arrays.equals(old.signingInfo.getApkContentsSigners(),next.signingInfo.getApkContentsSigners()))
                     throw new IOException("APK "+(next==null?"parse":next.packageName+" "+next.versionName+" cert="+(next.signingInfo!=null)));
                 PackageInstaller.SessionParams params=new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
@@ -145,7 +146,7 @@ public final class AppUpdates extends Activity {
                 int session=id;
                 a.runOnUiThread(()->{
                     try(PackageInstaller.Session s=installer.openSession(session)){
-                        if(!alive(a) || !a.foreground || !idle(a)){s.abandon();return;}
+                        if(!alive(a) || !a.foreground || beta!=a.getSharedPreferences("recorder",MODE_PRIVATE).getBoolean("beta",false) || !idle(a)){s.abandon();return;}
                         PendingIntent result=PendingIntent.getActivity(a,session,new Intent(a,AppUpdates.class),
                             PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT>=31?PendingIntent.FLAG_MUTABLE:0));
                         s.commit(result.getIntentSender());
